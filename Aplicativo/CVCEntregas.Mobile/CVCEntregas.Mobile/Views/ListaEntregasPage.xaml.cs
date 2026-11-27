@@ -11,7 +11,7 @@ public partial class ListaEntregasPage : ContentPage
 
     private void OnNovaEntregaClicked(object sender, EventArgs e)
     {
-        // Redireciona direto para a tela que já criei
-        Application.Current!.MainPage = new NovaEntregaPage();
+        // Redireciona com segurança utilizando NavigationPage para manter a pilha de navegação
+        Application.Current!.MainPage = new NavigationPage(new NovaEntregaPage());
     }
 }

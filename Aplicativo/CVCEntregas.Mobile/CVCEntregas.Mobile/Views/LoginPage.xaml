@@ -3,98 +3,53 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="CVCEntregas.Mobile.Views.LoginPage"
              Title="Login - Areieiro CVC"
-             BackgroundColor="Transparent"
-             NavigationPage.HasNavigationBar="False">
+             BackgroundColor="#ECEFF1">
 
-    <Grid VerticalOptions="FillAndExpand" HorizontalOptions="FillAndExpand">
-        <!-- 1. Imagem de Fundo -->
-        <Image Source="fundo.png"
-               Aspect="AspectFill"
-               HorizontalOptions="FillAndExpand"
-               VerticalOptions="FillAndExpand"
-               BackgroundColor="Transparent" />
+    <Grid>
+        <!-- Imagem da HR no fundo com opacidade suave (substitua a foto na pasta de recursos se quiser) -->
+        <Image Source="hr_background.jpg" Aspect="AspectFill" Opacity="0.3" />
 
-        <!-- 2. Formulario Centralizado -->
-        <VerticalStackLayout Padding="25" Spacing="20" MaximumWidthRequest="400" HorizontalOptions="Center" VerticalOptions="Center">
+        <ScrollView>
+            <VerticalStackLayout Padding="25" Spacing="20" VerticalOptions="Center">
 
-            <!-- Logo / Placa CVC -->
-            <Border BackgroundColor="#FFC107" 
-                    Stroke="#212121"
-                    StrokeThickness="1"
-                    Padding="15" 
-                    HorizontalOptions="Center" 
-                    WidthRequest="240">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="15"/>
-                </Border.StrokeShape>
-                <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
-                    <Label Text="AREIEIRO" FontSize="16" FontAttributes="Bold" TextColor="#212121" HorizontalOptions="Center" />
-                    <Label Text="CVC" FontSize="34" FontAttributes="Bold" TextColor="#D32F2F" HorizontalOptions="Center" />
-                    <Label Text="SISTEMA DE ENTREGAS" FontSize="10" FontAttributes="Bold" TextColor="#212121" HorizontalOptions="Center" />
-                </VerticalStackLayout>
-            </Border>
+                <!-- Cabeçalho / Logo -->
+                <Border BackgroundColor="#FFC107" Stroke="#212121" StrokeThickness="1" Padding="15">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12"/>
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                        <Label Text="AREIEIRO" FontSize="16" FontAttributes="Bold" TextColor="#212121" HorizontalOptions="Center" />
+                        <Label Text="CVC" FontSize="28" FontAttributes="Bold" TextColor="#D32F2F" HorizontalOptions="Center" />
+                        <Label Text="Acesso Administrativo" FontSize="12" TextColor="#212121" HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
 
-            <!-- Card de Login -->
-            <Border Padding="22" 
-                    BackgroundColor="White" 
-                    Stroke="#E0E0E0"
-                    StrokeThickness="1">
-                <Border.StrokeShape>
-                    <RoundRectangle CornerRadius="18"/>
-                </Border.StrokeShape>
-                <VerticalStackLayout Spacing="15">
+                <!-- Formulário -->
+                <Border BackgroundColor="White" Padding="20">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10"/>
+                    </Border.StrokeShape>
+                    <VerticalStackLayout Spacing="15">
 
-                    <Label Text="Acesse sua Conta" 
-                           FontSize="18" 
-                           FontAttributes="Bold" 
-                           TextColor="#212121" 
-                           HorizontalOptions="Center" />
-
-                    <!-- Campo Usuario -->
-                    <VerticalStackLayout Spacing="5">
                         <Label Text="Usuário" FontAttributes="Bold" TextColor="#212121"/>
-                        <Border Padding="0" Stroke="#CCCCCC" StrokeThickness="1" BackgroundColor="#F9F9F9">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="8"/>
-                            </Border.StrokeShape>
-                            <Entry x:Name="TxtUsuario" 
-                                   Placeholder="Digite seu usuário" 
-                                   TextColor="#212121" 
-                                   PlaceholderColor="#757575"
-                                   Margin="10, 0" />
-                        </Border>
-                    </VerticalStackLayout>
+                        <Entry x:Name="TxtUsuario" Text="admin" Placeholder="Digite o usuário" TextColor="#212121" PlaceholderColor="#757575" />
 
-                    <!-- Campo Senha -->
-                    <VerticalStackLayout Spacing="5">
                         <Label Text="Senha" FontAttributes="Bold" TextColor="#212121"/>
-                        <Border Padding="0" Stroke="#CCCCCC" StrokeThickness="1" BackgroundColor="#F9F9F9">
-                            <Border.StrokeShape>
-                                <RoundRectangle CornerRadius="8"/>
-                            </Border.StrokeShape>
-                            <Entry x:Name="TxtSenha" 
-                                   IsPassword="True" 
-                                   Placeholder="Digite sua senha" 
-                                   TextColor="#212121" 
-                                   PlaceholderColor="#757575"
-                                   Margin="10, 0" />
-                        </Border>
+                        <Entry x:Name="TxtSenha" Text="123" Placeholder="Digite a senha" IsPassword="True" TextColor="#212121" PlaceholderColor="#757575" />
+
+                        <Button Text="ENTRAR" 
+                                BackgroundColor="#D32F2F" 
+                                TextColor="White" 
+                                FontAttributes="Bold" 
+                                CornerRadius="8" 
+                                HeightRequest="50" 
+                                Margin="0,10,0,0" 
+                                Clicked="OnEntrarClicked" />
+
                     </VerticalStackLayout>
+                </Border>
 
-                    <!-- Botão Entrar -->
-                    <Button Text="ENTRAR NO SISTEMA"
-                           BackgroundColor="#D32F2F"
-                           TextColor="White"
-                           FontAttributes="Bold"
-                           FontSize="15"
-                           CornerRadius="8"
-                           HeightRequest="50"
-                           Margin="0, 10, 0, 0"
-                           Clicked="OnEntrarClicked" />
-
-                </VerticalStackLayout>
-            </Border>
-
-        </VerticalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
     </Grid>
 </ContentPage>

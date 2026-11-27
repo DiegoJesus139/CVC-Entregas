@@ -16,9 +16,10 @@ public static class MauiProgram
                 fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
             });
 
-        // Registro explícito das páginas
+        // Registo explícito de todas as páginas do fluxo
         builder.Services.AddSingleton<LoginPage>();
         builder.Services.AddSingleton<ListaEntregasPage>();
+        builder.Services.AddTransient<NovaEntregaPage>();
 
         return builder.Build();
     }

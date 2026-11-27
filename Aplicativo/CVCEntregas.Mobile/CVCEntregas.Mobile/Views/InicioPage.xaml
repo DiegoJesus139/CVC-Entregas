@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CVCEntregas.Mobile.Views.InicioPage"
+             Title="Início - Areieiro CVC"
+             BackgroundColor="#F4F6F8"
+             NavigationPage.HasNavigationBar="False">
+
+	<ScrollView>
+		<VerticalStackLayout Padding="20" Spacing="16">
+
+			<!-- Logo / Cabeçalho da Empresa -->
+			<Border BackgroundColor="#FFC107" Stroke="#212121" StrokeThickness="1" Padding="18">
+				<Border.StrokeShape>
+					<RoundRectangle CornerRadius="12" />
+				</Border.StrokeShape>
+				<Border.Shadow>
+					<Shadow Brush="Black" Offset="0,3" Radius="6" Opacity="0.2" />
+				</Border.Shadow>
+				<VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+					<Label Text="AREIEIRO" FontSize="16" FontAttributes="Bold" TextColor="#212121" HorizontalOptions="Center" />
+					<Label Text="CVC" FontSize="30" FontAttributes="Bold" TextColor="#D32F2F" HorizontalOptions="Center" />
+					<Label Text="Controle de Entregas" FontSize="12" FontAttributes="Bold" TextColor="#212121" HorizontalOptions="Center" />
+				</VerticalStackLayout>
+			</Border>
+
+			<!-- Botão + Nova Entrega -->
+			<Button Text="+ NOVA ENTREGA"
+                    BackgroundColor="#D32F2F"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    CornerRadius="10"
+                    HeightRequest="52"
+                    Clicked="OnNovaEntregaClicked" />
+
+			<!-- Título da Seção de Entregas Pendentes do Dia -->
+			<Grid ColumnDefinitions="*, Auto" VerticalOptions="Center">
+				<Label Grid.Column="0"
+                       Text="Entregas Pendentes do Dia"
+                       FontSize="17"
+                       FontAttributes="Bold"
+                       TextColor="#212121"
+                       VerticalOptions="Center" />
+				<Label Grid.Column="1"
+                       x:Name="LblContadorPendentes"
+                       Text="0 pendentes"
+                       FontSize="13"
+                       FontAttributes="Bold"
+                       TextColor="#757575"
+                       VerticalOptions="Center" />
+			</Grid>
+
+			<!-- Lista de Entregas Pendentes -->
+			<CollectionView x:Name="CvEntregasPendentes">
+				<CollectionView.EmptyView>
+					<Border BackgroundColor="White" Stroke="#E0E0E0" StrokeThickness="1" Padding="20">
+						<Border.StrokeShape>
+							<RoundRectangle CornerRadius="10" />
+						</Border.StrokeShape>
+						<Label Text="Nenhuma entrega pendente para hoje."
+                               TextColor="#757575"
+                               HorizontalOptions="Center"
+                               HorizontalTextAlignment="Center" />
+					</Border>
+				</CollectionView.EmptyView>
+
+				<CollectionView.ItemTemplate>
+					<DataTemplate>
+						<Border BackgroundColor="White" Stroke="#E0E0E0" StrokeThickness="1" Padding="15" Margin="0,0,0,12">
+							<Border.StrokeShape>
+								<RoundRectangle CornerRadius="10" />
+							</Border.StrokeShape>
+							<Border.Shadow>
+								<Shadow Brush="Black" Offset="0,2" Radius="4" Opacity="0.12" />
+							</Border.Shadow>
+
+							<VerticalStackLayout Spacing="8">
+								<Grid ColumnDefinitions="*, Auto">
+									<Label Grid.Column="0"
+                                           Text="{Binding Cliente}"
+                                           FontSize="16"
+                                           FontAttributes="Bold"
+                                           TextColor="#212121" />
+									<Border Grid.Column="1"
+                                            BackgroundColor="#FFF8E1"
+                                            Stroke="#FFC107"
+                                            StrokeThickness="1"
+                                            Padding="8,2">
+										<Border.StrokeShape>
+											<RoundRectangle CornerRadius="6" />
+										</Border.StrokeShape>
+										<Label Text="{Binding Status}"
+                                               FontSize="11"
+                                               FontAttributes="Bold"
+                                               TextColor="#212121" />
+									</Border>
+								</Grid>
+
+								<Label Text="{Binding Endereco}"
+                                       FontSize="13"
+                                       TextColor="#424242" />
+
+								<Label Text="{Binding ResumoMotoristaCarro}"
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       TextColor="#212121" />
+
+								<Label Text="{Binding ResumoItens}"
+                                       FontSize="12"
+                                       TextColor="#757575" />
+
+								<Grid ColumnDefinitions="*, *" ColumnSpacing="10" Margin="0,4,0,0">
+									<Button Grid.Column="0"
+                                            Text="Abrir no Maps"
+                                            BackgroundColor="#212121"
+                                            TextColor="White"
+                                            FontSize="12"
+                                            FontAttributes="Bold"
+                                            CornerRadius="8"
+                                            HeightRequest="40"
+                                            Clicked="OnAbrirMapsClicked"
+                                            CommandParameter="{Binding .}" />
+
+									<Button Grid.Column="1"
+                                            Text="Entregue"
+                                            BackgroundColor="#2E7D32"
+                                            TextColor="White"
+                                            FontSize="12"
+                                            FontAttributes="Bold"
+                                            CornerRadius="8"
+                                            HeightRequest="40"
+                                            Clicked="OnMarcarEntregueClicked"
+                                            CommandParameter="{Binding .}" />
+								</Grid>
+							</VerticalStackLayout>
+						</Border>
+					</DataTemplate>
+				</CollectionView.ItemTemplate>
+			</CollectionView>
+
+		</VerticalStackLayout>
+	</ScrollView>
+</ContentPage>
