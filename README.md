@@ -1,5 +1,8 @@
 # CVC Entregas — Areieiro CVC
 
+## Desenvolvimento
+Projeto desenvolvido com apoio de Inteligência Artificial (IA) como ferramenta de produtividade na estruturação de código, consultas e documentação, com validação, testes e integração realizados no ambiente local.
+
 Sistema completo para gestão de pedidos e acompanhamento de entregas diárias da **Areieiro CVC**, composto por aplicativo mobile em **.NET MAUI**, **API REST em ASP.NET Core** e banco de dados **SQL Server**.
 
 ## Funcionalidades
